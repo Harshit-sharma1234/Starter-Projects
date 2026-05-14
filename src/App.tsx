@@ -30,18 +30,18 @@ export default function App() {
   const CurrentComponent = projects.find((p) => p.id === activeProject)?.Component || projects[0].Component;
 
   return (
-    <div className="flex h-screen bg-slate-100">
-      <aside className="w-64 bg-white border-r p-6">
-        <h1 className="text-xl font-bold mb-8">Projects</h1>
-        <div className="space-y-2">
+    <div className="flex h-screen bg-[#0c111b]">
+      <aside className="w-64 bg-[#111827] border-r border-white/[0.06] p-6 flex flex-col">
+        <h1 className="text-lg font-extrabold text-white/90 tracking-tight mb-8">Projects</h1>
+        <div className="space-y-1 flex-1">
           {projects.map((project) => (
             <button
               key={project.id}
               onClick={() => setActiveProject(project.id)}
-              className={`w-full text-left px-4 py-2 rounded-lg transition ${
+              className={`w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 ${
                 activeProject === project.id
-                  ? "bg-indigo-600 text-white"
-                  : "hover:bg-slate-100 text-slate-600"
+                  ? "bg-indigo-500/15 text-indigo-300 border border-indigo-500/10"
+                  : "text-white/40 hover:bg-white/[0.04] hover:text-white/60 border border-transparent"
               }`}
             >
               {project.name}
@@ -50,8 +50,8 @@ export default function App() {
         </div>
       </aside>
 
-      <main className="flex-1 p-12 overflow-auto">
-        <div className="bg-white rounded-3xl shadow-sm border p-8 min-h-full">
+      <main className="flex-1 p-8 overflow-auto">
+        <div className="bg-[#111827]/60 backdrop-blur-sm rounded-3xl border border-white/[0.04] p-8 min-h-full">
           <CurrentComponent />
         </div>
       </main>
